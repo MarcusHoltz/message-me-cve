@@ -1,0 +1,6 @@
+# shop.example.com: one word per line, matched against CISA KEV and NVD
+# vendor/product names.
+php
+nginx
+openssl
+apache http server

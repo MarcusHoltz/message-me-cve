@@ -17,9 +17,9 @@ func (a *alert) message() Message {
 		return Message{
 			Title: fmt.Sprintf("%sACT NOW [%s]: exploited %s %s", a.prefix(), a.wordList(), v.Product, v.CveID),
 			Body: fmt.Sprintf("%s - %s %s\n%s\nActively exploited (on CISA KEV since %s). Ransomware use: %s\nAction: %s\n%s\n%s",
-				v.CveID, v.VendorProject, v.Product, v.VulnerabilityName, v.DateAdded,
-				v.KnownRansomwareCampaignUse, cut(v.RequiredAction, 300), cut(v.ShortDescription, 400), nvdLink(v.CveID)),
-			Urgent: true,
+					  v.CveID, v.VendorProject, v.Product, v.VulnerabilityName, v.DateAdded,
+		     v.KnownRansomwareCampaignUse, cut(v.RequiredAction, 300), cut(v.ShortDescription, 400), nvdLink(v.CveID)),
+		     Urgent: true,
 		}
 	}
 	c := a.cve
@@ -35,7 +35,7 @@ func (a *alert) message() Message {
 	return Message{
 		Title: fmt.Sprintf("%s%s %.1f [%s]: %s", a.prefix(), sev, score, a.wordList(), c.ID),
 		Body: fmt.Sprintf("%s - %s %.1f%s\n%s%s\n%s",
-			c.ID, sev, score, note, fix, cut(c.Description(), 500), nvdLink(c.ID)),
+				  c.ID, sev, score, note, fix, cut(c.Description(), 500), nvdLink(c.ID)),
 	}
 }
 
@@ -43,7 +43,7 @@ func (a *alert) message() Message {
 func (a *alert) short() string {
 	if a.kev != nil {
 		v := a.kev
-		return fmt.Sprintf("%s%s [%s] %s %s, KEV since %s", a.prefix(), v.CveID, a.wordList(), v.VendorProject, v.Product, v.DateAdded)
+		return fmt.Sprintf("%s%s [%s] %s %s: %s, KEV since %s", a.prefix(), v.CveID, a.wordList(), v.VendorProject, v.Product, v.VulnerabilityName, v.DateAdded)
 	}
 	sev, score, _ := a.cve.Severity()
 	return fmt.Sprintf("%s%s [%s] %s %.1f: %s", a.prefix(), a.cve.ID, a.wordList(), sev, score, cut(a.cve.Description(), 120))
